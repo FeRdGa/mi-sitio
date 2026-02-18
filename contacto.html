@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto — Pisada Consulting</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    main { padding-top: 80px; }
+
+    .contact-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 4rem 7rem;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* ── LEFT COLUMN ── */
+    .contact-info {
+      position: sticky;
+      top: 120px;
+    }
+
+    .contact-info .section-desc {
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .contact-item-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .contact-item-value a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-item-value a:hover { color: var(--accent); }
+
+    /* Availability badge */
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(74,158,107,0.4);
+      border-radius: 2px;
+      background: rgba(74,158,107,0.07);
+      font-size: 0.8rem;
+      color: #4a9e6b;
+      letter-spacing: 0.06em;
+      margin-top: 2rem;
+    }
+
+    .availability-dot {
+      width: 7px; height: 7px;
+      background: #4a9e6b;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Social */
+    .social-section {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .social-section h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.25s;
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── FORM ── */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.3s;
+      outline: none;
+      appearance: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus { border-color: var(--accent); }
+
+    .contact-form select option { background: var(--surface); }
+
+    .contact-form textarea { min-height: 150px; resize: vertical; }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: var(--muted); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-submit {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit .btn { flex: 1; text-align: center; }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      padding: 1.2rem;
+      border: 1px solid rgba(74,158,107,0.4);
+      border-radius: 3px;
+      background: rgba(74,158,107,0.07);
+      color: #4a9e6b;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-info { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrap { padding: 3rem 1.5rem 5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Pisada Consulting</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="proyectos.html">Proyectos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <p class="section-label">Hablemos</p>
+      <h1 class="section-title">¿Tienes un proyecto<br>en mente?</h1>
+      <div class="divider"></div>
+      <p class="section-desc" style="max-width:480px;">Cuéntame sobre tu idea. Respondo en menos de 24 horas.</p>
+    </div>
+
+    <div class="contact-wrap">
+
+      <!-- LEFT: Info -->
+      <div class="contact-info fade-in">
+
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:hola@pisadaconsulting.com">hola@pisadaconsulting.com</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">☎</div>
+          <div>
+            <div class="contact-item-label">Teléfono</div>
+            <div class="contact-item-value"><a href="tel:+521234567890">+52 (123) 456-7890</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">◎</div>
+          <div>
+            <div class="contact-item-label">Ubicación</div>
+            <div class="contact-item-value">Ciudad de México, México</div>
+          </div>
+        </div>
+
+        <div class="availability">
+          <div class="availability-dot"></div>
+          Disponible para nuevos proyectos
+        </div>
+
+        <div class="social-section">
+          <h4>Encuéntrame en</h4>
+          <div class="social-row">
+            <a href="#" class="social-pill">Instagram</a>
+            <a href="#" class="social-pill">LinkedIn</a>
+            <a href="#" class="social-pill">Twitter / X</a>
+            <a href="#" class="social-pill">Behance</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="fade-in">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" placeholder="Tu nombre completo" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" placeholder="tu@correo.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="empresa">Empresa (opcional)</label>
+            <input type="text" id="empresa" placeholder="Nombre de tu empresa" />
+          </div>
+
+          <div class="form-group">
+            <label for="servicio">¿En qué puedo ayudarte?</label>
+            <select id="servicio">
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option value="s1">Servicio 1</option>
+              <option value="s2">Servicio 2</option>
+              <option value="s3">Servicio 3</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="Cuéntame sobre tu proyecto, tus objetivos y cualquier detalle relevante..." required></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn">Enviar mensaje</button>
+          </div>
+
+          <p class="form-note">Al enviar este formulario aceptas que me ponga en contacto contigo. No comparto tu información con terceros.</p>
+
+          <div class="success-msg" id="success-msg">
+            ✓ ¡Mensaje enviado! Te responderé en menos de 24 horas.
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Pisada Consulting. Todos los derechos reservados.</p>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+      setTimeout(() => {
+        btn.style.display = 'none';
+        const msg = document.getElementById('success-msg');
+        msg.style.display = 'block';
+        e.target.reset();
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

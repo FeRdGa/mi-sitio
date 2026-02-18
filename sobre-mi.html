@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sobre mí — Pisada Consulting</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    main { padding-top: 80px; }
+
+    /* ── ABOUT GRID ── */
+    .about-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* Photo */
+    .about-photo {
+      position: sticky;
+      top: 120px;
+    }
+
+    .photo-frame {
+      aspect-ratio: 4/5;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .photo-frame::after {
+      content: 'Tu foto aquí';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-caption {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Content */
+    .about-content p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-content p:first-of-type {
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2.5rem 0;
+    }
+
+    .stat {
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: border-color 0.3s;
+    }
+
+    .stat:hover { border-color: var(--accent); }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Skills */
+    .skills-section {
+      margin-top: 2rem;
+    }
+
+    .skills-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text);
+    }
+
+    .skill-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .skill-bar {
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 1s ease;
+    }
+
+    .skill-fill.animate { transform: scaleX(1); }
+
+    /* Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .value-item {
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .value-title {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .value-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .about-wrap { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 1.5rem; }
+      .about-photo { position: static; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Pisada Consulting</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="proyectos.html">Proyectos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <p class="section-label">Conóceme</p>
+      <h1 class="section-title">Sobre mí</h1>
+      <div class="divider"></div>
+    </div>
+
+    <div class="about-wrap">
+
+      <div class="about-photo fade-in">
+        <div class="photo-frame">
+          <!-- <img src="foto.jpg" alt="Tu nombre"> -->
+        </div>
+        <p class="photo-caption">Tu nombre · Tu ciudad</p>
+      </div>
+
+      <div class="about-content">
+        <p class="fade-in">Escribe aquí tu presentación principal. Esta primera frase o párrafo debe capturar quién eres y qué te hace único/a.</p>
+
+        <p class="fade-in">Cuéntale al mundo qué te apasiona, cómo empezaste en tu campo y cuál es tu filosofía de trabajo. Este es tu espacio para conectar con las personas que visiten tu sitio.</p>
+
+        <p class="fade-in">Puedes hablar de tu trayectoria, de los retos que has superado y de cómo eso te ha convertido en el profesional que eres hoy.</p>
+
+        <div class="stats fade-in">
+          <div class="stat">
+            <div class="stat-number">+20</div>
+            <div class="stat-label">Proyectos completados</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Años de experiencia</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">+15</div>
+            <div class="stat-label">Clientes satisfechos</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Países alcanzados</div>
+          </div>
+        </div>
+
+        <div class="skills-section fade-in">
+          <h3>Mis habilidades</h3>
+          <div class="skill-item">
+            <div class="skill-header"><span>Habilidad 1</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Habilidad 2</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Habilidad 3</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Habilidad 4</span><span>70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+
+        <div class="skills-section fade-in" style="margin-top:2.5rem;">
+          <h3>Lo que me guía</h3>
+          <div class="values-grid">
+            <div class="value-item">
+              <div class="value-title">Valor 1</div>
+              <div class="value-desc">Breve descripción de este valor o principio que rige tu trabajo.</div>
+            </div>
+            <div class="value-item">
+              <div class="value-title">Valor 2</div>
+              <div class="value-desc">Breve descripción de este valor o principio que rige tu trabajo.</div>
+            </div>
+            <div class="value-item">
+              <div class="value-title">Valor 3</div>
+              <div class="value-desc">Breve descripción de este valor o principio que rige tu trabajo.</div>
+            </div>
+            <div class="value-item">
+              <div class="value-title">Valor 4</div>
+              <div class="value-desc">Breve descripción de este valor o principio que rige tu trabajo.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-in" style="margin-top:2.5rem;">
+          <a href="proyectos.html" class="btn">Ver mis proyectos</a>
+          <a href="contacto.html" class="btn btn-outline" style="margin-left:1rem;">Contáctame</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Pisada Consulting. Todos los derechos reservados.</p>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Animate skill bars when visible
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.classList.add('animate');
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.skills-section').forEach(s => skillObserver.observe(s));
+  </script>
+</body>
+</html>

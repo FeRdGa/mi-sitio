@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proyectos — Pisada Consulting</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    main { padding-top: 80px; }
+
+    /* ── FILTERS ── */
+    .filters-wrap {
+      padding: 2.5rem 4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(201,169,110,0.05);
+    }
+
+    /* ── PROJECTS GRID ── */
+    .projects-wrap {
+      padding: 4rem 4rem 7rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    /* Featured first card */
+    .projects-grid .project-card:first-child {
+      grid-column: span 2;
+    }
+
+    .projects-grid .project-card:first-child .project-thumb {
+      aspect-ratio: 16/7;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.35s, border-color 0.35s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+    }
+
+    .project-thumb {
+      aspect-ratio: 16/10;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .project-thumb::after {
+      content: 'Imagen del proyecto';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.5s;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.05);
+    }
+
+    /* Overlay on hover */
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,13,13,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 2;
+    }
+
+    .project-card:hover .project-overlay { opacity: 1; }
+
+    .project-overlay span {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+    }
+
+    .project-info {
+      padding: 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CTA ── */
+    .projects-cta {
+      text-align: center;
+      padding: 4rem 4rem 7rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .projects-cta .section-title { margin-bottom: 1rem; }
+    .projects-cta .section-desc { max-width: 480px; margin: 0 auto 2rem; }
+
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid .project-card:first-child { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      .filters-wrap { padding: 2rem 1.5rem; }
+      .projects-wrap { padding: 3rem 1.5rem 5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .projects-grid .project-card:first-child { grid-column: span 1; }
+      .projects-grid .project-card:first-child .project-thumb { aspect-ratio: 16/10; }
+      .projects-cta { padding: 3rem 1.5rem 5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Pisada Consulting</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="proyectos.html">Proyectos</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <p class="section-label">Mi trabajo</p>
+      <h1 class="section-title">Proyectos destacados</h1>
+      <div class="divider"></div>
+      <p class="section-desc" style="max-width:520px;">Una selección de los proyectos que mejor representan mi trabajo y metodología.</p>
+    </div>
+
+    <div class="filters-wrap">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Categoría 1</button>
+      <button class="filter-btn">Categoría 2</button>
+      <button class="filter-btn">Categoría 3</button>
+    </div>
+
+    <div class="projects-wrap">
+      <div class="projects-grid">
+
+        <!-- Project 1 — Featured -->
+        <div class="project-card fade-in">
+          <div class="project-thumb">
+            <!-- <img src="proyecto1.jpg" alt="Proyecto 1"> -->
+            <div class="project-overlay"><span>Ver proyecto</span></div>
+          </div>
+          <div class="project-info">
+            <p class="project-tag">Categoría · Destacado</p>
+            <h3 class="project-name">Nombre del Proyecto Principal</h3>
+            <p class="project-desc">Descripción más detallada de este proyecto. Qué problema resolviste, qué herramientas usaste y cuál fue el impacto para el cliente.</p>
+            <div class="project-meta">
+              <span>Cliente: Empresa XYZ</span>
+              <span>2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card fade-in">
+          <div class="project-thumb">
+            <!-- <img src="proyecto2.jpg" alt="Proyecto 2"> -->
+            <div class="project-overlay"><span>Ver proyecto</span></div>
+          </div>
+          <div class="project-info">
+            <p class="project-tag">Categoría 1</p>
+            <h3 class="project-name">Nombre del Proyecto 2</h3>
+            <p class="project-desc">Breve descripción del proyecto. Qué hiciste, para quién y qué resultado tuvo.</p>
+            <div class="project-meta">
+              <span>Cliente: Empresa ABC</span>
+              <span>2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card fade-in">
+          <div class="project-thumb">
+            <!-- <img src="proyecto3.jpg" alt="Proyecto 3"> -->
+            <div class="project-overlay"><span>Ver proyecto</span></div>
+          </div>
+          <div class="project-info">
+            <p class="project-tag">Categoría 2</p>
+            <h3 class="project-name">Nombre del Proyecto 3</h3>
+            <p class="project-desc">Breve descripción del proyecto. Qué hiciste, para quién y qué resultado tuvo.</p>
+            <div class="project-meta">
+              <span>Cliente: Empresa DEF</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card fade-in">
+          <div class="project-thumb">
+            <!-- <img src="proyecto4.jpg" alt="Proyecto 4"> -->
+            <div class="project-overlay"><span>Ver proyecto</span></div>
+          </div>
+          <div class="project-info">
+            <p class="project-tag">Categoría 3</p>
+            <h3 class="project-name">Nombre del Proyecto 4</h3>
+            <p class="project-desc">Breve descripción del proyecto. Qué hiciste, para quién y qué resultado tuvo.</p>
+            <div class="project-meta">
+              <span>Cliente: Empresa GHI</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card fade-in">
+          <div class="project-thumb">
+            <!-- <img src="proyecto5.jpg" alt="Proyecto 5"> -->
+            <div class="project-overlay"><span>Ver proyecto</span></div>
+          </div>
+          <div class="project-info">
+            <p class="project-tag">Categoría 1</p>
+            <h3 class="project-name">Nombre del Proyecto 5</h3>
+            <p class="project-desc">Breve descripción del proyecto. Qué hiciste, para quién y qué resultado tuvo.</p>
+            <div class="project-meta">
+              <span>Cliente: Empresa JKL</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card fade-in">
+          <div class="project-thumb">
+            <!-- <img src="proyecto6.jpg" alt="Proyecto 6"> -->
+            <div class="project-overlay"><span>Ver proyecto</span></div>
+          </div>
+          <div class="project-info">
+            <p class="project-tag">Categoría 2</p>
+            <h3 class="project-name">Nombre del Proyecto 6</h3>
+            <p class="project-desc">Breve descripción del proyecto. Qué hiciste, para quién y qué resultado tuvo.</p>
+            <div class="project-meta">
+              <span>Cliente: Empresa MNO</span>
+              <span>2022</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="projects-cta">
+      <p class="section-label fade-in">¿Colaboramos?</p>
+      <h2 class="section-title fade-in">¿Tienes algo en mente?</h2>
+      <p class="section-desc fade-in">Me encanta trabajar en proyectos desafiantes. Si tienes una idea, hablemos.</p>
+      <a href="contacto.html" class="btn fade-in">Iniciar conversación</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Pisada Consulting. Todos los derechos reservados.</p>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Filter buttons (UI only — add real filtering logic when content is real)
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
